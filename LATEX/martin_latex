@@ -1,0 +1,130 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath} % for writing matrices
+\usepackage{float} % for placing pictures where i want
+
+
+
+\title{Singular Value Threshold Algorithm - SVT}
+\author{Martin Hovnik}
+\date{April 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{The Algorithm}
+A motivating example:
+Consider the problem of recovering a data matrix from a sampling of its entries. Practically this comes up in real life whenever we collect data from partially filled out surveys and we would like to work out the missing entries, i.e. the data that were not filled out buy the survey respondent. This would be represented in matrix form, where the rows represent the users, the columns the questions, and the ij entry represents user i's answer for the question j.
+
+Another example would be the famous Netflix problem. In the area of recommender systems, users submit ratings on a subset of entries in a database, and the vendor provides recommendations based on the user’s preferences. Because users only rate a few items, one would like to infer their preference for unrated items.
+
+In many instances, however, the matrix we wish to recover has low rank or approximately low rank. This radically changes the problem, making the search for solutions feasible since the lowest-rank solution now tends to be the right one.
+
+Let us write this problem formally:
+\begin{equation}
+\text{we want to minimize} \quad \text{rank}(X)
+\end{equation}
+
+\begin{equation}
+\text{subject to} \quad X_{ij} = M_{ij}, \quad (i,j) \in \Omega,
+\end{equation}
+
+where (2) only means, that \textit{X} has the same values as \textit{M}, where the data is observed.
+
+Since this is a NP-hard rank minimization problem, the tightest convex relaxation is the nucelar norm minimization (NNM) problem. It goes as follows:
+
+\begin{equation}
+\text{minimize} \quad ||X||_*
+\end{equation}
+
+\begin{equation}
+\text{subject to} \quad P_\Omega(X)=P_\Omega(M),
+\end{equation}
+
+In case of large matrices, this problem requires huge computational burden and thus requires further reductions:
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2025-04-11 at 09.22.18.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\newpage
+This works, because minimizing the nuclear norm both provably recovers the lowest-rank matrix subject to constraints and gives generally good empirical results in a variety of situations.
+
+\section{What is SVT?}
+
+The key property here is that for large values of \( \tau \), the sequence \( \mathit{X^k} \) converges to a solution that very nearly minimizes (3).
+
+Hence, at each step, one only needs to compute at most one singular value decomposition and perform a few elementary matrix additions.
+
+\( \tau \) \( \geq \) 0 this operator simply applies a soft-thresholding rule to the singular values of \textit{X}, effectively shrinking these towards zero. The singular values that are larger than \( \tau \) are shrunk by it's value, the others are simply put to zero (are discarded).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2025-04-11 at 10.13.37.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+Thanks to \( \tau \), we have a rule, that obeys the condition, for which the SVT algorithm works.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2025-04-11 at 10.27.22.png}
+    \caption{The SVT Algorithm}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+\newpage
+
+Let's say that we have a noisy picture. This is represented in matrix form \textit{M} so that the entries that are not corrupted are rewritten in RGB format and the others are put to zero. The SVT then does the following:
+
+(0) computes \textit{Y} as:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\linewidth]{Screenshot 2025-04-11 at 10.55.33.png}
+    \label{fig:enter-label}
+\end{figure}
+
+(1) computes the singuar values of \textit{Y}
+
+(2) subtracts \( \tau \) from the singular values
+
+(3) reconstructs the original matrix, by multiplying together the old U and V and \( \Sigma \) with the newly computed singular values
+
+(4) checks whether the approximation is good enough
+
+(4.1) if it isn't then we update Y as:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2025-04-11 at 10.52.34.png}
+    \label{fig:enter-label}
+\end{figure}
+
+and repeat steps (1)-(4)
+
+(4.2) if it is, then the reconstructed matrix is the final solution.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
