@@ -1,0 +1,15 @@
+corr: 0.2
+PSNR: 34.6282 dB
+PSNR_m: 44.3191 dB
+
+corr: 0.4
+PSNR: 31.5236 dB
+PSNR_m: 37.7798 dB
+
+corr: 0.6
+PSNR: 27.5536 dB
+PSNR_m: 31.4103 dB
+
+corr: 0.8
+PSNR: 23.2029 dB
+PSNR_m: 24.9779 dB
