@@ -1,0 +1,15 @@
+Corr: 0.2
+RSE = 0.2881
+RSE Mean= 0.3023
+
+Corr: 0.4
+RSE = 0.5795
+RSE Mean= 0.6159
+
+Corr: 0.6
+RSE = 0.8489
+RSE Mean= 0.9032
+
+Corr: 0.8
+RSE = 1.0836
+RSE Mean= 1.1368
