@@ -1,0 +1,15 @@
+Corr: 0.2
+Relative Error = 0.335
+Relative Error Mean= 0.3206
+
+Corr: 0.4
+Relative Error = 0.4852
+Relative Error Mean= 0.4988
+
+Corr: 0.6
+Relative Error = 0.6091
+Relative Error Mean= 0.6364
+
+Corr: 0.8
+Relative Error = 0.7244
+Relative Error Mean= 0.7585
