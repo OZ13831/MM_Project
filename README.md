@@ -23,9 +23,6 @@ We treat an image as a matrix, remove a random fraction of its pixels (20–80%)
 
 Reconstruction quality across corruption levels (20–80% missing), with and without the mean filter. Solid lines are computed over the whole image, dashed lines over the missing pixels only.
 
-<table>
-  <tr>
-    <td><img src="metrics_graphs/mona_lisa_errors.png" width="450" alt="Mona Lisa error metrics"></td>
-    <td><img src="metrics_graphs/mona_lisa_psnr.png" width="450" alt="Mona Lisa PSNR"></td>
-  </tr>
-</table>
+<img src="metrics_graphs/mona_lisa_errors.png" width="700" alt="Mona Lisa error metrics">
+
+<img src="metrics_graphs/mona_lisa_psnr.png" width="700" alt="Mona Lisa PSNR">
